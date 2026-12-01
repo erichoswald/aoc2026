@@ -1,0 +1,12 @@
+root = true
+
+[*]
+insert_final_newline = true
+
+# noinspection EditorConfigKeyCorrectness
+[*.{kt,kts}]
+ij_kotlin_code_style_defaults = KOTLIN_OFFICIAL
+ktlint_code_style = intellij_idea
+ktlint_function_signature_body_expression_wrapping = always
+ktlint_standard_no-empty-first-line-in-class-body = disabled
+ktlint_standard_no-wildcard-imports = disabled

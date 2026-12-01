@@ -1,0 +1,15 @@
+# MacOS
+.DS_Store
+
+# IntelliJ
+.idea/
+
+# Gradle
+.gradle/
+build/
+
+# Kotlin
+.kotlin/
+
+# Advent of Code puzzle inputs
+input*.txt
