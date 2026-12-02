@@ -7,6 +7,9 @@ import kotlin.time.measureTimedValue
 interface Day<INPUT, OUTPUT> {
     val day: Int
 
+    fun parse(text: String): INPUT =
+        parse(text.split('\n'))
+
     fun parse(lines: List<String>): INPUT
 
     fun part1(input: INPUT): OUTPUT =
@@ -38,7 +41,7 @@ interface Day<INPUT, OUTPUT> {
 
     fun solve(input: INPUT, part: Part): OUTPUT =
         when (part) {
-            PART1 -> part1(input)
-            PART2 -> part2(input)
+            ONE -> part1(input)
+            TWO -> part2(input)
         }
 }

@@ -1,7 +1,6 @@
 package aoc2026
 
 import aoc2026.lib.*
-import aoc2026.lib.Part.*
 
 object Day01 : Day<List<Int>, Int> {
     override val day: Int = 1
@@ -36,10 +35,10 @@ fun main() {
         val sample = readInput(Filename.SAMPLE_TXT)
         val input = readInput(Filename.INPUT_TXT)
 
-        check(sample, PART1, 186276)
-        run(input, PART1)
+        check(sample, Part.ONE, 186276)
+        run(input, Part.ONE)
 
-        check(sample, PART2, 193050)
-        run(input, PART2)
+        check(sample, Part.TWO, 193050)
+        run(input, Part.TWO)
     }
 }
