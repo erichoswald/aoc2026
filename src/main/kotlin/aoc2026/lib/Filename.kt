@@ -1,6 +1,13 @@
 package aoc2026.lib
 
 object Filename {
-    const val SAMPLE_TXT = "sample.txt"
-    const val INPUT_TXT = "input.txt"
+
+    fun sample(): String =
+        "sample.txt"
+
+    fun sample(n: Int): String =
+        "sample_$n.txt"
+
+    fun input(): String =
+        "input.txt"
 }

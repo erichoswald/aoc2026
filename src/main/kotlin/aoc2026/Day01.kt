@@ -78,8 +78,8 @@ object Day01 : Day<List<Day01.Id>, Int> {
 
 fun main() {
     with(Day01) {
-        val sample = readInput(Filename.SAMPLE_TXT)
-        val input = readInput(Filename.INPUT_TXT)
+        val sample = readInput(Filename.sample())
+        val input = readInput(Filename.input())
 
         check(sample, Part.ONE, 186276)
         run(input, Part.ONE)

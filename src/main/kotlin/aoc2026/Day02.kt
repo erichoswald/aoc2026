@@ -84,7 +84,7 @@ fun main() {
         check(parse("vbgyor"), Part.ONE, 30)
         check(parse("vvvvvv"), Part.ONE, 35)
 
-        val input = readInput(Filename.INPUT_TXT)
+        val input = readInput(Filename.input())
         run(input, Part.ONE)
 
         check(parse("rybryb"), Part.TWO, 32)
