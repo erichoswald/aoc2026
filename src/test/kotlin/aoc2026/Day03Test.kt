@@ -1,9 +1,8 @@
 package aoc2026
 
-import aoc2026.Day03.Span
 import aoc2026.Day03.Tree
 import assertk.assertThat
-import assertk.assertions.*
+import assertk.assertions.isEqualTo
 import org.junit.jupiter.api.Test
 import varify.*
 import varify.generator.*
@@ -15,6 +14,9 @@ private const val MAX_MAP_SIZE = 100
 
 class Day03Test {
 
+    val coord = int.nonNegative(MAX_MAP_SIZE - 1)
+    val dist = int.positive(MAX_MAP_SIZE)
+
     @Test
     context(_: VarifyContext)
     fun `parses lines to tree maps`() {
@@ -24,46 +26,46 @@ class Day03Test {
 
         val result = Day03.parse(input)
 
-        assertThat(result).isEqualTo(Day03.TreeMap(size, trees))
+        assertThat(result).isEqualTo(trees)
     }
 
     @Test
     context(_: VarifyContext)
-    fun `lines with less than 2 trees have no span`() {
-        val coord = int.nonNegative(MAX_MAP_SIZE)
-        val y = some(coord)
-        val xs = some(set(coord, int(0..1)))
-        val trees = xs.map { Tree(it, y) }
+    fun `detects grid-aligned squares`() {
+        val square = some(gridAlignedSquare())
 
-        val result = Day03.spans(trees, y)
+        val result = Day03.countGridAlignedSquares(square)
 
-        assertThat(result).isEmpty()
+        assertThat(result).isEqualTo(1)
     }
 
     @Test
     context(_: VarifyContext)
-    fun `it derives spans from lines with at least 2 trees`() {
-        val coord = int.nonNegative(MAX_MAP_SIZE)
-        val y = some(coord)
-        val xs = some(set(coord, int(2..MAX_MAP_SIZE)))
-        val trees = xs.map { Tree(it, y) }
+    fun `detects rotated squares`() {
+        val square = some(rotatedSquare())
 
-        val result = Day03.spans(trees, y)
+        val result = Day03.countRotatedSquares(square)
 
-        // Each x coord must be paired with each other x coord.
-        val n = xs.size
-        assertThat(result.size).isEqualTo(n * (n - 1) / 2)
-        assertThat(result).each { span ->
-            span.prop(Span::start).isIn(*xs.toTypedArray())
-            span.prop(Span::end).isIn(*xs.toTypedArray())
-            span.prop(Span::y).isEqualTo(y)
-        }
+        assertThat(result).isEqualTo(1)
     }
 
     fun tree(size: Int): Generator<Tree> {
         val coord = int.nonNegative(size - 1)
         return compose(coord, coord, ::Tree)
     }
+
+    fun gridAlignedSquare(): Generator<Set<Tree>> =
+        compose(coord, coord, dist) { x, y, d ->
+            setOf(Tree(x, y), Tree(x, y + d), Tree(x + d, y), Tree(x + d, y + d))
+        }.insideMap()
+
+    fun rotatedSquare(): Generator<Set<Tree>> =
+        compose(coord, coord, dist, dist) { x, y, dx, dy ->
+            setOf(Tree(x, y), Tree(x - dy, y + dx), Tree(x + dx, y + dy), Tree(x + dx - dy, y + dy + dx))
+        }.insideMap()
+
+    fun Generator<Set<Tree>>.insideMap(): Generator<Set<Tree>> =
+        filter { it.all { (x, y) -> x >= 0 && y >= 0 } }
 
     fun formatTreeMap(size: Int, trees: Set<Tree>): List<String> =
         (0..<size).map { y ->
