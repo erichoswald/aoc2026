@@ -22,4 +22,6 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    systemProperty("varify.reportToStandardOutput", "true")
+    testLogging.showStandardStreams = true
 }
