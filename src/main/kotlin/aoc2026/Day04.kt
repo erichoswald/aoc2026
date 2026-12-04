@@ -6,7 +6,6 @@ import aoc2026.lib.Part
 
 object Day04 : Day<List<Day04.Barcode>, Int> {
     typealias Barcode = List<Color?>
-    typealias Instructions = List<Color>
 
     const val UNDETERMINED_COLOR_CODE = '?'
 
@@ -39,41 +38,45 @@ object Day04 : Day<List<Day04.Barcode>, Int> {
     override fun part1(input: List<Barcode>): Int =
         input.sumOf(::findShortestInstructionLength)
 
+    override fun part2(input: List<Barcode>): Int =
+        findShortestInstructionLength(concat(input))
+
+    fun concat(input: List<Barcode>): Barcode =
+        input.fold(mutableListOf()) { list, current -> list.also { it.addAll(current) } }
+
     fun findShortestInstructionLength(barcode: Barcode): Int {
-        for (size in 1..barcode.size) {
-            val candidates = mutableListOf<Instructions>()
-            generateInstructions(emptyList(), size, candidates)
-            if (candidates.any { instructions -> canProduce(instructions, barcode) }) {
-                return size
+        outer@ for (length in 1..barcode.size) {
+            // If `length` is the shortest list of instructions, all colors in range `0 until length` must repeat
+            // until the end of the barcode. Try to find a counterexample.
+            for (index in 0 until length) {
+                var color = barcode[index]
+                for (probe in length + index until barcode.size step length) {
+                    val probeColor = barcode[probe]
+                    if (color != null && probeColor != null && color != probeColor) {
+                        // Found an incompatible pair of colors, hypothesis falsified.
+                        continue@outer
+                    } else {
+                        // The first defined color is relevant for all the remaining colors.
+                        color = color ?: probeColor
+                    }
+                }
             }
+            return length
         }
-        error("No shortest instructions for $barcode.")
+        return barcode.size
     }
-
-    fun generateInstructions(prefix: Instructions, length: Int, into: MutableList<Instructions>) {
-        if (length == 0) {
-            into += prefix
-        } else {
-            for (color in Color.entries) {
-                generateInstructions(prefix + color, length - 1, into)
-            }
-        }
-    }
-
-    fun canProduce(instructions: Instructions, barcode: Barcode): Boolean =
-        barcode
-            .withIndex()
-            .all { (index, color) ->
-                color == null || color == instructions[index % instructions.size]
-            }
 }
 
 fun main() {
     with(Day04) {
-        val sample = readInput(Filename.sample())
-        check(sample, Part.ONE, 16)
+        val sample1 = readInput(Filename.sample(1))
+        check(sample1, Part.ONE, 16)
 
         val input = readInput(Filename.input())
         run(input, Part.ONE)
+
+        val sample2 = readInput(Filename.sample(2))
+        check(sample2, Part.TWO, 16)
+        run(input, Part.TWO)
     }
 }
